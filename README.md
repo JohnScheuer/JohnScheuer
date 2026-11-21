@@ -362,13 +362,26 @@ Production-oriented serving and inference runtime projects.
 ### H200 Validation (2026)
 **Paged-KV-Cache Engine Benchmarked on NVIDIA H200 NVL (SM90)**
 
-- **Throughput:** 26,133.6 tok/s (3× faster than local RTX 5060).
-- **TTFT:** 2.53 ms (3× faster).
-- **TPOT:** 2.44 ms (3× faster).
-- **P99:** 2.46 ms.
+- **Throughput:** 26,348.5 tok/s (3× faster than local RTX 5060).
+- **TTFT:** 2.536 ms.
+- **TPOT:** 2.429 ms/step (P99 = 2.442 ms).
 - **VRAM Savings:** 49.23% (proven with 100% LRU prefix cache hit rate).
 - **Numerical Fidelity:** Max absolute error 0.00083 (vs. CPU FP64), below the 1e-3 threshold.
 - **3/3 Diagnostic Tests Passed:** Allocator, ref-count, OOM safety, Copy-on-Write, and PagedAttention correctness.
+- **Build Note:** Compiled with `CMAKE_CUDA_ARCHITECTURES=90` for native SM90 Tensor Core codegen.
+
+
+### H200 vLLM FP8 Validation (2026)
+**512-Request Stress Test on NVIDIA H200 NVL (FP8, Prefix Caching, Chunked Prefill)**
+
+- **Total Throughput:** 67,486.24 tok/s (input + output).
+- **Output Throughput:** 4,499.08 tok/s (peak: 14,720 tok/s).
+- **Requests:** 512/512 completed, 0 failures.
+- **KV Cache Capacity:** 4.33M tokens (132× capacity for 32k-token requests).
+- **Prefix Cache Hit Rate:** 43.1%.
+- **TTFT Median:** 2,554 ms (P99: 10,200 ms).
+- **TPOT Median:** 43.99 ms (P99: 54.68 ms).
+- **Limitation:** The Qwen2.5-7B checkpoint lacks calibrated FP8 scales for attention. vLLM used scale 1.0, so this validates performance, not accuracy. A BF16 vs FP8 equivalence test is required before production.
 
 ### H200 Hardware Characterization (2026)
 **Benchmarked on NVIDIA H200 NVL (SM90, 139.8 GB HBM3e)**
