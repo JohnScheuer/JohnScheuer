@@ -358,6 +358,18 @@ Production-oriented serving and inference runtime projects.
 
 ## Selected Quantitative Results
 
+
+### H200 Validation (2026)
+**Paged-KV-Cache Engine Benchmarked on NVIDIA H200 NVL (SM90)**
+
+- **Throughput:** 26,133.6 tok/s (3× faster than local RTX 5060).
+- **TTFT:** 2.53 ms (3× faster).
+- **TPOT:** 2.44 ms (3× faster).
+- **P99:** 2.46 ms.
+- **VRAM Savings:** 49.23% (proven with 100% LRU prefix cache hit rate).
+- **Numerical Fidelity:** Max absolute error 0.00083 (vs. CPU FP64), below the 1e-3 threshold.
+- **3/3 Diagnostic Tests Passed:** Allocator, ref-count, OOM safety, Copy-on-Write, and PagedAttention correctness.
+
 ### H200 Hardware Characterization (2026)
 **Benchmarked on NVIDIA H200 NVL (SM90, 139.8 GB HBM3e)**
 
